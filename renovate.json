@@ -1,0 +1,26 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":semanticCommitsDisabled"],
+  "timezone": "Europe/Berlin",
+  "schedule": ["before 7am on monday"],
+  "prConcurrentLimit": 5,
+  "minimumReleaseAge": "7 days",
+  "internalChecksFilter": "strict",
+  "labels": ["dependencies"],
+  "lockFileMaintenance": { "enabled": true },
+  "ignorePaths": ["**/node_modules/**", "**/.claude/**", "**/.agents/**", "**/.superpowers/**"],
+  "packageRules": [
+    {
+      "description": "Minor und Patch pro Okosystem gebundelt, Major einzeln und bewusst",
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin"],
+      "groupName": "Minor- und Patch-Updates ({{manager}})",
+      "groupSlug": "minor-patch-{{manager}}"
+    },
+    {
+      "description": "Major-Spruenge nie automatisch",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    }
+  ],
+  "vulnerabilityAlerts": { "minimumReleaseAge": null, "schedule": ["at any time"], "labels": ["security"] }
+}
